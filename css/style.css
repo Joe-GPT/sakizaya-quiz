@@ -1,0 +1,287 @@
+/* ============================================================
+   族語字卡作答遊戲 — 兒童風格樣式
+   ============================================================ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --ink: #1d3557;            /* 深藍主色（族語字用） */
+  --bg-top: #fdf6e3;
+  --bg-bottom: #ffe8c2;
+  --opt-blue:   #cdeafe;
+  --opt-green:  #d3f5d8;
+  --opt-yellow: #fff3bf;
+  --opt-purple: #eadcfb;
+  --correct: #2fb96b;
+  --wrong:   #e5484d;
+}
+
+html, body { height: 100%; }
+
+body {
+  font-family: "Yuanti TC", "LiHei Pro", "Heiti TC", "PingFang TC",
+               "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+  background: linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+  color: var(--ink);
+  transition: background 0.6s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 最後 10 秒警告：整頁背景轉紅 */
+body.danger {
+  background: linear-gradient(180deg, #ffd9d9, #ffb3b3);
+}
+
+#app {
+  max-width: 860px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- 畫面切換 ---------- */
+.screen { display: none; flex: 1; }
+.screen.active { display: flex; flex-direction: column; }
+
+/* ---------- 開始 / 結束卡片 ---------- */
+#start-screen.active, #end-screen.active {
+  align-items: center;
+  justify-content: center;
+}
+
+.start-card, .end-card {
+  background: #fffdf7;
+  border: 4px solid #ffd166;
+  border-radius: 28px;
+  box-shadow: 0 12px 30px rgba(29, 53, 87, 0.15);
+  padding: 40px 48px;
+  text-align: center;
+  max-width: 520px;
+  width: 100%;
+  animation: pop-in 0.45s ease;
+}
+
+.start-emoji, .end-emoji { font-size: 64px; }
+
+.game-title { font-size: 34px; margin: 12px 0 4px; }
+
+.lang-name {
+  font-size: 20px;
+  color: #e07a1f;
+  font-weight: bold;
+  margin-bottom: 18px;
+}
+
+.rules {
+  list-style: none;
+  text-align: left;
+  font-size: 18px;
+  line-height: 2;
+  margin: 0 auto 24px;
+  display: inline-block;
+}
+
+.big-btn {
+  font-family: inherit;
+  font-size: 24px;
+  font-weight: bold;
+  color: #fff;
+  background: linear-gradient(180deg, #ff9f43, #f2801e);
+  border: none;
+  border-radius: 999px;
+  padding: 16px 56px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #c9660f;
+  transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+}
+.big-btn:hover { filter: brightness(1.08); transform: translateY(-2px); }
+.big-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #c9660f; }
+
+/* ---------- HUD（計時 / 題號 / 分數） ---------- */
+#hud {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.hud-item {
+  flex: 1;
+  background: #fffdf7;
+  border: 3px solid #ffd166;
+  border-radius: 18px;
+  padding: 8px 12px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(29, 53, 87, 0.08);
+}
+
+.hud-label { display: block; font-size: 14px; color: #8a7a5c; }
+
+.hud-value { font-size: 26px; font-weight: bold; }
+
+body.danger .hud-timer {
+  border-color: var(--wrong);
+  animation: blink 0.5s infinite alternate;
+}
+body.danger .hud-timer .hud-value { color: var(--wrong); }
+
+@keyframes blink { from { background: #fffdf7; } to { background: #ffe0e0; } }
+
+/* ---------- 題目區 ---------- */
+#quiz-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+#quiz-area.fade-out { animation: fade-out 0.22s ease forwards; }
+#quiz-area.fade-in  { animation: fade-in 0.3s ease; }
+
+#word-card {
+  background: #fffdf7;
+  border: 4px solid #74c0fc;
+  border-radius: 24px;
+  padding: 28px 48px;
+  text-align: center;
+  min-width: min(520px, 100%);
+  box-shadow: 0 10px 24px rgba(29, 53, 87, 0.12);
+}
+
+.word-hint { font-size: 16px; color: #8a7a5c; margin-bottom: 6px; }
+
+.word {
+  font-size: 56px;
+  font-weight: bold;
+  color: var(--ink);
+  word-break: break-word;
+  line-height: 1.2;
+}
+
+/* ---------- 回饋文字 ---------- */
+.feedback {
+  font-size: 24px;
+  font-weight: bold;
+  min-height: 34px;
+  text-align: center;
+}
+.feedback.ok   { color: var(--correct); }
+.feedback.bad  { color: var(--wrong); }
+
+/* ---------- 選項按鈕 ---------- */
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(180px, 280px));
+  gap: 18px;
+  justify-content: center;
+  width: 100%;
+}
+
+.opt-btn {
+  font-family: inherit;
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--ink);
+  min-height: 64px;
+  padding: 12px 18px;
+  border: 3px solid rgba(29, 53, 87, 0.18);
+  border-radius: 18px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 rgba(29, 53, 87, 0.15);
+  transition: transform 0.12s, filter 0.12s, box-shadow 0.12s;
+}
+.opt-btn:nth-child(1) { background: var(--opt-blue); }
+.opt-btn:nth-child(2) { background: var(--opt-green); }
+.opt-btn:nth-child(3) { background: var(--opt-yellow); }
+.opt-btn:nth-child(4) { background: var(--opt-purple); }
+
+.opt-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-3px) scale(1.03);
+}
+.opt-btn:active:not(:disabled) { transform: scale(0.94); }
+.opt-btn:disabled { cursor: default; opacity: 0.85; }
+
+/* 點擊：縮小-放大回饋動畫 */
+.opt-btn.pressed { animation: press-pop 0.28s ease; }
+
+/* 答對：閃綠 + 短暫放大 */
+.opt-btn.correct {
+  background: var(--correct) !important;
+  color: #fff;
+  border-color: #1e8f4f;
+  animation: flash-grow 0.55s ease;
+  opacity: 1;
+}
+
+/* 答錯：變紅 + 抖動 */
+.opt-btn.wrong {
+  background: var(--wrong) !important;
+  color: #fff;
+  border-color: #b3282c;
+  animation: shake 0.45s ease;
+  opacity: 1;
+}
+
+/* 答錯時同步標示正解 */
+.opt-btn.reveal {
+  background: var(--correct) !important;
+  color: #fff;
+  border-color: #1e8f4f;
+  opacity: 1;
+}
+
+/* ---------- 結束畫面 ---------- */
+.final-score { font-size: 52px; font-weight: bold; color: #e07a1f; margin: 8px 0; }
+.final-score span { font-size: 72px; }
+.stats { font-size: 20px; line-height: 1.9; margin-bottom: 14px; }
+.verdict { font-size: 22px; font-weight: bold; margin-bottom: 24px; }
+
+/* ---------- 動畫 ---------- */
+@keyframes pop-in {
+  from { transform: scale(0.85); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+@keyframes press-pop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+@keyframes flash-grow {
+  0%   { transform: scale(1);    filter: brightness(1); }
+  35%  { transform: scale(1.12); filter: brightness(1.35); }
+  70%  { transform: scale(1.05); filter: brightness(1.1); }
+  100% { transform: scale(1);    filter: brightness(1); }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-9px); }
+  30% { transform: translateX(8px); }
+  45% { transform: translateX(-7px); }
+  60% { transform: translateX(6px); }
+  75% { transform: translateX(-4px); }
+  90% { transform: translateX(3px); }
+}
+
+/* ---------- 響應式（平板 / 手機直式） ---------- */
+@media (max-width: 620px) {
+  .word { font-size: 44px; }
+  #word-card { padding: 20px 24px; min-width: 100%; }
+  .options { grid-template-columns: 1fr; }
+  .opt-btn { font-size: 22px; min-height: 58px; }
+  .start-card, .end-card { padding: 28px 22px; }
+  .game-title { font-size: 27px; }
+  .hud-value { font-size: 21px; }
+}

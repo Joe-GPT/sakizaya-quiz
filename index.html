@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>族語字卡作答遊戲（撒奇萊雅語）</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- 開始畫面 -->
+    <section id="start-screen" class="screen active">
+      <div class="start-card">
+        <div class="start-emoji">🏹</div>
+        <h1 class="game-title">族語字卡作答遊戲</h1>
+        <p class="lang-name" id="start-lang-name"></p>
+        <ul class="rules">
+          <li>⏱️ 時間 <b>2 分鐘</b>，答越多越好</li>
+          <li>🔤 看族語單字，選出正確的中文意思</li>
+          <li>✅ 答對 +1 分，答錯不扣分</li>
+        </ul>
+        <button id="start-btn" class="big-btn">開始遊戲</button>
+      </div>
+    </section>
+
+    <!-- 遊戲畫面 -->
+    <section id="game-screen" class="screen">
+      <header id="hud">
+        <div class="hud-item hud-timer">
+          <span class="hud-label">時間</span>
+          <span id="timer" class="hud-value">2:00</span>
+        </div>
+        <div class="hud-item hud-qnum">
+          <span class="hud-label">題目</span>
+          <span id="question-num" class="hud-value">第 1 題</span>
+        </div>
+        <div class="hud-item hud-score">
+          <span class="hud-label">分數</span>
+          <span id="score" class="hud-value">0</span>
+        </div>
+      </header>
+
+      <main id="quiz-area">
+        <div id="word-card">
+          <p class="word-hint" id="word-lang-name"></p>
+          <p id="word" class="word"></p>
+        </div>
+        <p id="feedback" class="feedback"></p>
+        <div id="options" class="options"></div>
+      </main>
+    </section>
+
+    <!-- 結束畫面 -->
+    <section id="end-screen" class="screen">
+      <div class="end-card">
+        <div class="end-emoji" id="end-emoji">🌟</div>
+        <h2>時間到！</h2>
+        <p class="final-score"><span id="final-score">0</span> 分</p>
+        <div class="stats">
+          <p>總共回答 <b id="total-answered">0</b> 題</p>
+          <p>答對 <b id="total-correct">0</b> 題，正確率 <b id="accuracy">0%</b></p>
+        </div>
+        <p id="verdict" class="verdict"></p>
+        <button id="restart-btn" class="big-btn">重新開始</button>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="data/cards.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
